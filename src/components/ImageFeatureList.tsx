@@ -111,7 +111,11 @@ export function ImageFeatureList({
         className,
       )}
     >
-      <div ref={wrapRef} style={{ opacity: 0 }}>
+      <div
+        data-component="ImageFeatureList"
+        ref={wrapRef}
+        style={{ opacity: 0 }}
+      >
         {/* HEADER */}
         <div
           className={cn(
@@ -171,7 +175,7 @@ export function ImageFeatureList({
               params={{
                 width: 1280,
                 height: 720,
-                quality: 50,
+                quality: 75,
                 sizes: "100vw",
               }}
               fill

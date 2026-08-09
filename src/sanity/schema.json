@@ -9341,6 +9341,30 @@
             "name": "geopoint"
           },
           "optional": true
+        },
+        "bannerTitle": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "localizedString"
+          },
+          "optional": true
+        },
+        "bannerText": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "localizedPortableText"
+          },
+          "optional": true
+        },
+        "bannerCtaLabel": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "localizedString"
+          },
+          "optional": true
         }
       }
     }
@@ -9812,7 +9836,7 @@
           },
           "optional": true
         },
-        "partners": {
+        "partnerGroups": {
           "type": "objectAttribute",
           "value": {
             "type": "array",
@@ -9828,7 +9852,7 @@
               },
               "rest": {
                 "type": "inline",
-                "name": "homePartnerItem"
+                "name": "homePartnerGroup"
               }
             }
           },
@@ -11391,6 +11415,52 @@
                   "type": "string",
                   "value": "image"
                 }
+              }
+            }
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "name": "homePartnerGroup",
+    "type": "type",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "homePartnerGroup"
+          }
+        },
+        "title": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "localizedString"
+          },
+          "optional": true
+        },
+        "partners": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "array",
+            "of": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              },
+              "rest": {
+                "type": "inline",
+                "name": "homePartnerItem"
               }
             }
           },

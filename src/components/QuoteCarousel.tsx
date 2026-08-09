@@ -234,7 +234,7 @@ export function QuoteCarousel({
 
   return (
     <Container>
-      <div ref={wrapRef} style={{ opacity: 0 }}>
+      <div data-component="QuoteCarousel" ref={wrapRef} style={{ opacity: 0 }}>
         <div className={cn("flex flex-col gap-8 lg:gap-16")}>
           <div className="flex items-end justify-between">
             <div
@@ -266,6 +266,7 @@ export function QuoteCarousel({
                   "bg-black hover:bg-dark focus-visible:bg-dark",
                   "[&.swiper-button-disabled]:opacity-40",
                   "[&.swiper-button-disabled]:pointer-events-none",
+                  "[&.swiper-button-lock]:hidden",
                 )}
               >
                 <Icon type="chevron" direction="left" size="s" />
@@ -284,6 +285,7 @@ export function QuoteCarousel({
                   "bg-black hover:bg-dark focus-visible:bg-dark",
                   "[&.swiper-button-disabled]:opacity-40",
                   "[&.swiper-button-disabled]:pointer-events-none",
+                  "[&.swiper-button-lock]:hidden",
                 )}
               >
                 <Icon type="chevron" direction="right" size="s" />

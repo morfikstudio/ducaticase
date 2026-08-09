@@ -7,6 +7,7 @@ import type { LISTING_BY_ID_QUERY_RESULT } from "@/sanity/types"
 
 import { JsonLd } from "@/components/seo/JsonLd"
 import { buildListingJsonLdGraph } from "@/seo/json-ld/listing-graph"
+import { isSeoEnabled } from "@/seo/seo-flag"
 
 import { Container } from "@/components/ui/Container"
 import { Gallery } from "@/components/listing-detail/Gallery"
@@ -35,8 +36,7 @@ export function ListingDetailView({
   listingId,
   isPreview = false,
 }: ListingDetailViewProps) {
-  const hasValidGallery =
-    listing.content?.mainImage && listing.content?.gallery
+  const hasValidGallery = listing.content?.mainImage && listing.content?.gallery
 
   const hasValidHeader =
     listing.content &&
@@ -95,7 +95,7 @@ export function ListingDetailView({
     ? pickLocalizedPortableTextPlain(listing.content.excerpt, locale)
     : ""
   const listingJsonLd =
-    !isPreview && listing.content && listingTitle
+    isSeoEnabled() && !isPreview && listing.content && listingTitle
       ? buildListingJsonLdGraph({
           listing,
           locale,
@@ -106,7 +106,10 @@ export function ListingDetailView({
       : null
 
   return (
-    <main className="w-full overflow-x-clip md:pt-32">
+    <main
+      data-component="ListingDetailView"
+      className="w-full overflow-x-clip md:pt-32"
+    >
       {listingJsonLd ? <JsonLd data={listingJsonLd} /> : null}
       <Container className="pt-20 md:pt-10">
         {isPreview ? (

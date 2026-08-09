@@ -133,12 +133,28 @@
   "listYourProperty": {
     "infoEmailSubject": "Info - List your property with us"
   },
+  "footer": {
+    "joinOurTeam": "Join our team"
+  },
   "homePage": {
     "featuredListingsTitle": "Featured listings",
     "featuredListingsFooter": "A selection of currently available properties, representing our residential, corporate, and lifestyle portfolio.",
     "featuredListingsViewAll": "View all properties",
-    "partnersSectionTitle": "Our partners",
     "contactSectionWord1": "A direct conversation",
     "contactSectionWord2": "Contact us"
+  },
+  "notFoundPage": {
+    "code": "404",
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been removed. This can happen when a property is no longer available.",
+    "ctaListings": "View all properties",
+    "ctaHome": "Back to home"
+  },
+  "errorPage": {
+    "code": "500",
+    "title": "Something went wrong",
+    "text": "An unexpected error occurred while loading this page. Please try again in a moment.",
+    "retry": "Try again",
+    "ctaHome": "Back to home"
   }
 }
