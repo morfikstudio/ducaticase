@@ -77,7 +77,8 @@ export async function GET(
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${asciiFilename}"; filename*=UTF-8''${utf8Filename}`,
-        "Cache-Control": "private, no-store",
+        "Cache-Control":
+          "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
       },
     })
   } finally {
