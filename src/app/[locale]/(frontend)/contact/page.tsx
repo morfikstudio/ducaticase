@@ -12,6 +12,7 @@ import { buildCompanyMailtoHref } from "@/lib/buildCompanyMailtoHref"
 
 import { BannerText } from "@/components/BannerText"
 import { ContactHero } from "@/components/ContactHero"
+import { buildStaticMapSrc } from "@/lib/signedStaticMapUrl"
 
 export async function generateMetadata({
   params,
@@ -41,9 +42,13 @@ export default async function ContactPage({ params }: ContactPageProps) {
   const subtitle =
     pickLocalizedString(page?.subtitle ?? undefined, locale) ?? ""
   const map = page?.map
-  const mapCoords =
+  const mapSrc =
     map != null && typeof map.lat === "number" && typeof map.lng === "number"
-      ? { lat: map.lat, lng: map.lng }
+      ? buildStaticMapSrc({ lat: map.lat, lng: map.lng, lang: locale })
+      : null
+  const mapCoords =
+    mapSrc && map?.lat != null && map.lng != null
+      ? { lat: map.lat, lng: map.lng, src: mapSrc }
       : null
 
   /* BANNER */

@@ -71,6 +71,7 @@ export function SplitBanner({
                 className={cn(
                   "flex flex-col gap-7",
                   reverse ? "lg:pl-16" : "lg:pr-16",
+                  "max-w-2xl",
                 )}
               >
                 <h3 className="type-heading-2">{title}</h3>

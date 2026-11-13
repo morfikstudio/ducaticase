@@ -11,6 +11,7 @@ import {
 import { useForm, ValidationError } from "@formspree/react"
 import { useTranslations } from "next-intl"
 
+import { Link } from "@/i18n/navigation"
 import { cn } from "@/utils/classNames"
 
 import { Button } from "@/components/ui/Button"
@@ -314,6 +315,29 @@ export function BaseForm() {
           className="type-body-3 text-gray"
         />
       </FormField>
+
+      <input
+        type="text"
+        name="_gotcha"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        className="hidden"
+      />
+
+      <p className="type-body-3 text-gray">
+        {t.rich("privacyNotice", {
+          link: (chunks) => (
+            <Link
+              href="/privacy-policy"
+              target="_blank"
+              className="underline transition-colors hover:text-white"
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
 
       <div>
         <Button

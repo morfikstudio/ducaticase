@@ -4,7 +4,7 @@ import { sanityFetch } from "@/sanity/lib/client"
 import { LISTING_BY_ID_QUERY } from "@/sanity/lib/queries"
 import { pickLocalizedString } from "@/sanity/lib/locale"
 import type { LISTING_BY_ID_QUERY_RESULT } from "@/sanity/types"
-import type { AppLocale } from "@/i18n/routing"
+import { routing, type AppLocale } from "@/i18n/routing"
 
 import { launchBrowser } from "@/lib/brochure/launchBrowser"
 import { mergeFloorPlans } from "@/lib/brochure/mergeFloorPlans"
@@ -30,6 +30,11 @@ export async function GET(
   { params }: { params: Promise<Params> },
 ) {
   const { locale, id } = await params
+
+  if (!routing.locales.includes(locale as AppLocale)) {
+    return new NextResponse("Not found", { status: 404 })
+  }
+
   const origin = new URL(request.url).origin
   const targetUrl = `${origin}/${locale}/brochure/${id}`
 
@@ -39,8 +44,12 @@ export async function GET(
     revalidate: 0,
   })) as LISTING_BY_ID_QUERY_RESULT
 
+  if (!listing) {
+    return new NextResponse("Not found", { status: 404 })
+  }
+
   const title =
-    (listing?.content
+    (listing.content
       ? pickLocalizedString(listing.content.title, locale as AppLocale)
       : null) ?? "brochure"
   const asciiFilename = `${slugify(title)}.pdf`
@@ -59,7 +68,7 @@ export async function GET(
       margin: { top: 0, right: 0, bottom: 0, left: 0 },
     })
 
-    const finalPdf = listing?.floorPlans
+    const finalPdf = listing.floorPlans
       ? await mergeFloorPlans(brochurePdf as Uint8Array, listing.floorPlans)
       : (brochurePdf as Uint8Array)
 
@@ -68,7 +77,8 @@ export async function GET(
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${asciiFilename}"; filename*=UTF-8''${utf8Filename}`,
-        "Cache-Control": "private, no-store",
+        "Cache-Control":
+          "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
       },
     })
   } finally {

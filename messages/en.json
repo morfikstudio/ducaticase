@@ -122,6 +122,7 @@
       "over20M": "Over 20 Million €"
     },
     "message": "Notes",
+    "privacyNotice": "By submitting this form you confirm you have read our <link>privacy policy</link>. Your data will only be used to reply to your request.",
     "submit": "Send",
     "submitting": "Sending…",
     "successMessage": "Message sent successfully!",

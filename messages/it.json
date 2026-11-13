@@ -122,6 +122,7 @@
       "over20M": "Oltre 20 Milioni €"
     },
     "message": "Note",
+    "privacyNotice": "Inviando il modulo dichiari di aver letto l'<link>informativa sulla privacy</link>. I tuoi dati saranno usati solo per rispondere alla tua richiesta.",
     "submit": "Invia",
     "submitting": "Invio in corso…",
     "successMessage": "Messaggio inviato con successo!",

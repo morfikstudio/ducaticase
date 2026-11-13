@@ -16,6 +16,7 @@ import { ListingDescription } from "@/components/listing-detail/ListingDescripti
 import { ListingSpecs } from "@/components/listing-detail/ListingSpecs"
 import { EnergyClassDisplay } from "@/components/listing-detail/EnergyClassDisplay"
 import { LocationMap } from "@/components/LocationMap"
+import { buildStaticMapSrc } from "@/lib/signedStaticMapUrl"
 import { RelatedListings } from "@/components/listing-detail/RelatedListings"
 
 import {
@@ -56,11 +57,13 @@ export function ListingDetailView({
 
   const mapLat = listing.location?.map?.lat
   const mapLng = listing.location?.map?.lng
-  const hasValidMapPoint =
+  const mapSrc =
     typeof mapLat === "number" &&
     typeof mapLng === "number" &&
     Number.isFinite(mapLat) &&
     Number.isFinite(mapLng)
+      ? buildStaticMapSrc({ lat: mapLat, lng: mapLng, lang: locale })
+      : null
 
   const hasValidRelatedListings = listing.relatedListings.length > 0
 
@@ -167,11 +170,12 @@ export function ListingDetailView({
           </section>
         ) : null}
 
-        {hasValidMapPoint ? (
+        {mapSrc ? (
           <section className="my-16 md:my-32">
             <LocationMap
               lat={mapLat ?? 0}
               lng={mapLng ?? 0}
+              mapSrc={mapSrc}
               location={listing.location}
               positionInfoText={
                 listing.location?.positionInfo?.[locale] || undefined

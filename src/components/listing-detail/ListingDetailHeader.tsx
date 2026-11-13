@@ -133,7 +133,8 @@ export function ListingDetailHeader({
               icon="download"
               iconPosition="end"
               onClick={() => {
-                window.location.href = `/api/brochure/${locale}/${metadata._id}`
+                // `v` keys the CDN-cached PDF to the document revision
+                window.location.href = `/api/brochure/${locale}/${metadata._id}?v=${encodeURIComponent(metadata._rev)}`
               }}
               highlight
               className="w-full md:w-auto"
