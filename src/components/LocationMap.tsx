@@ -1,10 +1,10 @@
 "use client"
 
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 
 import { useGsapReveal } from "@/hooks/useGsapReveal"
 
-import { LISTING_STATIC_MAP_ZOOM } from "@/lib/listingStaticMap"
+import { STATIC_MAP_SIZES, type StaticMapSrc } from "@/lib/listingStaticMap"
 import {
   buildListingLocationText,
   getListingCityLine,
@@ -13,30 +13,6 @@ import {
 import { parseListingLocationCountryCode } from "@/sanity/lib/constants"
 
 import { cn } from "@/utils/classNames"
-
-/** 4:5 mobile, 16:9 desktop */
-const MOBILE_W = 480
-const MOBILE_H = 600
-const DESKTOP_W = 640
-const DESKTOP_H = 360
-
-function staticMapProxyUrl(
-  lat: number,
-  lng: number,
-  width: number,
-  height: number,
-  lang: string,
-): string {
-  const params = new URLSearchParams({
-    lat: String(lat),
-    lng: String(lng),
-    w: String(width),
-    h: String(height),
-    z: String(LISTING_STATIC_MAP_ZOOM),
-    lang,
-  })
-  return `/api/maps/static?${params.toString()}`
-}
 
 function googleMapsSearchUrl(
   lat: number,
@@ -53,6 +29,7 @@ function googleMapsSearchUrl(
 export type LocationMapProps = {
   lat: number
   lng: number
+  mapSrc: StaticMapSrc
   location: Parameters<typeof buildListingLocationText>[0]
   positionInfoText?: string | null
   /** Sovrascrive il link Google Maps calcolato da coordinate/indirizzo. */
@@ -62,17 +39,14 @@ export type LocationMapProps = {
 export function LocationMap({
   lat,
   lng,
+  mapSrc,
   location,
   positionInfoText,
   externalUrl,
 }: LocationMapProps) {
   const { ref: wrapRef } = useGsapReveal()
-  const locale = useLocale()
   const t = useTranslations("listingDetail")
   const tCountries = useTranslations("listingDetail.countries")
-
-  const mobileSrc = staticMapProxyUrl(lat, lng, MOBILE_W, MOBILE_H, locale)
-  const desktopSrc = staticMapProxyUrl(lat, lng, DESKTOP_W, DESKTOP_H, locale)
 
   const countryCode = parseListingLocationCountryCode(location?.country)
   const countryLabel = countryCode ? tCountries(countryCode) : null
@@ -132,12 +106,12 @@ export function LocationMap({
       )}
     >
       <picture className="block h-full w-full">
-        <source media="(min-width: 768px)" srcSet={desktopSrc} />
+        <source media="(min-width: 768px)" srcSet={mapSrc.desktop} />
         <img
-          src={mobileSrc}
+          src={mapSrc.mobile}
           alt=""
-          width={MOBILE_W}
-          height={MOBILE_H}
+          width={STATIC_MAP_SIZES.mobile.width}
+          height={STATIC_MAP_SIZES.mobile.height}
           className="h-full w-full select-none object-cover [-webkit-touch-callout:none]"
           loading="lazy"
           decoding="async"

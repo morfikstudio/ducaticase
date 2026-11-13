@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 
 import { LISTING_STATIC_MAP_ZOOM } from "@/lib/listingStaticMap"
+import { verifyStaticMapSignature } from "@/lib/signedStaticMapUrl"
 
 const STATIC_MAP_BASE = "https://maps.googleapis.com/maps/api/staticmap"
 const MAX_DIMENSION = 640
@@ -85,6 +86,19 @@ function buildGoogleStaticMapUrl(params: {
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
 
+  const signature = verifyStaticMapSignature(searchParams)
+
+  if (signature === "unconfigured") {
+    return NextResponse.json(
+      { error: "Maps signing secret not configured" },
+      { status: 503 },
+    )
+  }
+
+  if (signature === "invalid") {
+    return NextResponse.json({ error: "Invalid signature" }, { status: 403 })
+  }
+
   const lat = parseCoord(searchParams.get("lat"))
   const lng = parseCoord(searchParams.get("lng"))
   const width = parseDimension(searchParams.get("w"))
@@ -106,7 +120,9 @@ export async function GET(request: Request) {
     )
   }
 
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+  const apiKey =
+    process.env.GOOGLE_MAPS_SERVER_KEY ??
+    process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
 
   if (!apiKey) {
     return NextResponse.json(

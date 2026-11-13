@@ -12,6 +12,7 @@ import { useGsapReveal } from "@/hooks/useGsapReveal"
 import { cn } from "@/utils/classNames"
 
 import { LocationMap } from "@/components/LocationMap"
+import type { StaticMapSrc } from "@/lib/listingStaticMap"
 import { SanityImage } from "@/components/ui/SanityImage"
 import { Container } from "@/components/ui/Container"
 import { TextBlock } from "@/components/ui/TextBlock"
@@ -32,7 +33,7 @@ export type ContactHeroProps = {
   phone: string
   whatsapp: string
   address: string
-  mapCoords: { lat: number; lng: number } | null
+  mapCoords: { lat: number; lng: number; src: StaticMapSrc } | null
   locale: AppLocale
 }
 
@@ -385,6 +386,7 @@ export function ContactHero({
             <LocationMap
               lat={mapCoords.lat}
               lng={mapCoords.lng}
+              mapSrc={mapCoords.src}
               location={null}
               externalUrl={CONTACT_GOOGLE_MAPS_URL}
             />
