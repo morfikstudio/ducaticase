@@ -68,7 +68,7 @@ export default async function Page({ params }: PageProps) {
 
   const data = (await sanityFetch({
     query: HOME_SITE_CONTENT_QUERY,
-    revalidate: 60,
+    revalidate: 3600,
     tags: [CACHE_TAGS.siteContent, CACHE_TAGS.listing],
   })) as HOME_SITE_CONTENT_QUERY_RESULT
 

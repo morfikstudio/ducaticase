@@ -19,6 +19,11 @@ type Props = {
   params: Promise<{ locale: string; id: string }>
 }
 
+// Empty on purpose: listings are rendered on first visit, then cached (ISR).
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: localeParam, id } = await params
   const locale = localeParam as AppLocale

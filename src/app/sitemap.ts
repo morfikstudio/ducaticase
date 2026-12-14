@@ -58,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     listingRows = (await sanityFetch({
       query: LISTING_SITEMAP_IDS_QUERY,
-      revalidate: 300,
+      revalidate: 3600,
       tags: [CACHE_TAGS.listing],
     })) as ListingSitemapRow[]
   } catch {

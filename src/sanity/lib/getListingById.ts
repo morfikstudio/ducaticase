@@ -22,7 +22,7 @@ export const getListingById = cache(
     return (await sanityFetch({
       query,
       params: { id },
-      revalidate: includeArchived ? 0 : 60,
+      revalidate: includeArchived ? 0 : 3600,
       tags: [CACHE_TAGS.listing, CACHE_TAGS.listingById(id)],
     })) as LISTING_BY_ID_QUERY_RESULT
   },

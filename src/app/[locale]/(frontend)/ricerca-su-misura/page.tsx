@@ -38,7 +38,7 @@ export default async function Page({ params }: PageProps) {
 
   const data = (await sanityFetch({
     query: TAILORED_SEARCH_PAGE_SITE_CONTENT_QUERY,
-    revalidate: 60,
+    revalidate: 3600,
     tags: [CACHE_TAGS.siteContent],
   })) as TAILORED_SEARCH_PAGE_SITE_CONTENT_QUERY_RESULT
 

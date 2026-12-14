@@ -43,6 +43,11 @@ export const metadata: Metadata = {
   },
 }
 
+// Without it every page under [locale] is rendered on each request.
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
+}
+
 type Props = {
   children: React.ReactNode
   params: Promise<{ locale: string }>

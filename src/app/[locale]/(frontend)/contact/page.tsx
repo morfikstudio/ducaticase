@@ -33,7 +33,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
 
   const data = (await sanityFetch({
     query: CONTACT_SITE_CONTENT_QUERY,
-    revalidate: 60,
+    revalidate: 3600,
     tags: [CACHE_TAGS.siteContent],
   })) as CONTACT_SITE_CONTENT_QUERY_RESULT | null
 
