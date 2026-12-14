@@ -34,7 +34,7 @@ export default async function ListingsPage({ params }: ListingsPageProps) {
 
   const listings = (await sanityFetch({
     query: LISTINGS_PREVIEW_QUERY,
-    revalidate: 60,
+    revalidate: 3600,
     tags: [CACHE_TAGS.listing],
   })) as LISTINGS_PREVIEW_QUERY_RESULT
 
